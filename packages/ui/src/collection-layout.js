@@ -7,6 +7,10 @@ export const collectionLayoutStyles = `
     grid-template-columns: 256px minmax(0, 1fr);
     min-height: calc(100dvh - var(--ha-plus-collection-header-height));
   }
+  .ha-plus-collection-mobile select:focus-visible {
+    outline: 2px solid var(--primary-color, #03a9f4);
+    outline-offset: -2px;
+  }
   .ha-plus-collection-layout.ha-plus-embedded { --ha-plus-collection-header-height: 0px; }
   .ha-plus-collection-nav {
     display: flex;
@@ -19,7 +23,7 @@ export const collectionLayoutStyles = `
     border-inline-end: 1px solid var(--divider-color, #e0e0e0);
     background: var(--sidebar-background-color, var(--card-background-color, #fff));
   }
-  .ha-plus-collection-items { flex: 1; overflow: auto; min-height: 0; }
+  .ha-plus-collection-items { flex: 1; overflow: auto; min-height: 0; overscroll-behavior-y: contain; }
   .ha-plus-collection-nav h2 { margin: 20px 16px 8px; color: var(--secondary-text-color, #727272); font-size: 12px; font-weight: 500; }
   .ha-plus-collection-item {
     display: flex; align-items: center; gap: 16px; width: 100%; min-height: 56px;
@@ -48,9 +52,11 @@ export const collectionLayoutStyles = `
   .ha-plus-collection-body { display: flex; flex-direction: column; min-width: 0; min-height: calc(100dvh - var(--ha-plus-collection-header-height)); }
   .ha-plus-collection-content { flex: 1; min-width: 0; width: 100%; max-width: 1000px; margin-inline: auto; padding: 24px; box-sizing: border-box; }
   .ha-plus-collection-mobile { display: none; padding: 16px; }
+  .ha-plus-collection-mobile:is(:empty, [hidden]) { display: none; }
   .ha-plus-collection-mobile label { display: block; margin-bottom: 8px; color: var(--secondary-text-color, #727272); }
-  .ha-plus-collection-mobile select { width: 100%; min-height: 48px; padding: 8px 12px; background: var(--card-background-color, #fff); color: var(--primary-text-color, #212121); border: 1px solid var(--divider-color, #e0e0e0); border-radius: 4px; font: inherit; }
-  .ha-plus-collection-mobile .ha-plus-create-button { margin-top: 12px; }
+  .ha-plus-collection-mobile select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px; background: var(--card-background-color, #fff); color: var(--primary-text-color, #212121); border: 1px solid var(--divider-color, #e0e0e0); border-radius: 4px; font: inherit; }
+  .ha-plus-collection-mobile .ha-plus-create-button { min-height: 48px; max-width: 100%; }
+  .ha-plus-collection-mobile select + .ha-plus-create-button { margin-top: 12px; }
   .ha-plus-collection-host { container-type: inline-size; }
   @media (max-width: 750px) {
     .ha-plus-collection-layout { display: block; }
